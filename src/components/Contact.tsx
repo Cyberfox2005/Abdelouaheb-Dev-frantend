@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { CheckCircle2, Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
 import { useLanguage } from "./LanguageProvider";
 
 const OWNER_EMAIL = "ben689533@gmail.com";
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${OWNER_EMAIL}`;
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
@@ -19,6 +20,7 @@ export function Contact() {
   const { t, language } = useLanguage();
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sentNotice, setSentNotice] = useState<string | null>(null);
 
   const buildMailtoHref = (name: string, email: string, message: string) => {
     const subject = encodeURIComponent(`Portfolio Contact — ${name}`);
@@ -26,8 +28,38 @@ export function Contact() {
     return `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
   };
 
+  const sendViaFormSubmit = async (name: string, email: string, message: string) => {
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        _replyto: email,
+        _subject: `Nouveau message portfolio — ${name}`,
+        _template: "table",
+        _captcha: "false",
+        message,
+      }),
+    });
+
+    if (!res.ok) {
+      throw new Error(`FormSubmit HTTP ${res.status}`);
+    }
+
+    const data = await res.json().catch(() => ({}));
+    if (data.success === false || data.success === "false") {
+      throw new Error(data.message || "FormSubmit rejected submission");
+    }
+    return data;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSentNotice(null);
 
     const name = formData.name.trim();
     const email = formData.email.trim();
@@ -45,81 +77,81 @@ export function Contact() {
     }
 
     const mailtoHref = buildMailtoHref(name, email, message);
-
-    if (!isEmailJsConfigured) {
-      const link = document.createElement("a");
-      link.href = mailtoHref;
-      link.click();
-
-      toast.success(
-        language === "ar"
-          ? "تم فتح تطبيق البريد الإلكتروني"
-          : language === "en"
-            ? "Email app opened"
-            : "Application mail ouverte",
-        {
-          description:
-            language === "ar"
-              ? `أرسل الرسالة مباشرة إلى ${OWNER_EMAIL}.`
-              : language === "en"
-                ? `Your message is pre-filled for ${OWNER_EMAIL}.`
-                : `Votre message est pré-rempli pour ${OWNER_EMAIL}.`,
-        }
-      );
-      return;
-    }
-
     setIsSubmitting(true);
-    try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID!,
-        EMAILJS_TEMPLATE_ID!,
-        {
-          from_name: name,
-          from_email: email,
-          reply_to: email,
-          name,
-          email,
-          to_name: "Abdelouaheb Benachi",
-          to_email: OWNER_EMAIL,
-          title: `Portfolio Contact — ${name}`,
-          message,
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY! }
-      );
 
-      toast.success(
+    try {
+      let needsActivationHint = false;
+
+      if (isEmailJsConfigured) {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID!,
+          EMAILJS_TEMPLATE_ID!,
+          {
+            from_name: name,
+            from_email: email,
+            reply_to: email,
+            name,
+            email,
+            to_name: "Abdelouaheb Benachi",
+            to_email: OWNER_EMAIL,
+            title: `Portfolio Contact — ${name}`,
+            message,
+          },
+          { publicKey: EMAILJS_PUBLIC_KEY! }
+        );
+      } else {
+        const result = await sendViaFormSubmit(name, email, message);
+        if (
+          typeof result?.message === "string" &&
+          result.message.toLowerCase().includes("activation")
+        ) {
+          needsActivationHint = true;
+        }
+      }
+
+      const successTitle =
         language === "ar"
           ? "تم إرسال الرسالة بنجاح"
           : language === "en"
             ? "Message sent successfully"
-            : "Message envoyé avec succès",
-        {
-          description:
-            language === "ar"
-              ? "شكراً! سأرد عليك في أقرب وقت."
-              : language === "en"
-                ? "Thank you! Abdelouaheb will reply shortly."
-                : "Merci ! Abdelouaheb Benachi vous répondra très prochainement.",
-        }
-      );
+            : "Message envoyé avec succès";
+
+      const successDesc = needsActivationHint
+        ? language === "ar"
+          ? `تم إرسال رابط تفعيل لمرة واحدة إلى ${OWNER_EMAIL}. اضغط عليه لاستلام كل الرسائل.`
+          : language === "en"
+            ? `A one-time activation email was sent to ${OWNER_EMAIL}. Click it once to receive all messages.`
+            : `Un email d'activation unique a été envoyé à ${OWNER_EMAIL}. Validez-le une fois pour recevoir tous les messages.`
+        : language === "ar"
+          ? "شكراً! سأرد عليك في أقرب وقت."
+          : language === "en"
+            ? "Thank you! Abdelouaheb will reply shortly."
+            : "Merci ! Abdelouaheb Benachi vous répondra très prochainement.";
+
+      toast.success(successTitle, { description: successDesc });
+      setSentNotice(successDesc);
       setFormData({ name: "", email: "", message: "" });
     } catch {
       toast.error(
         language === "ar"
-          ? "تعذر إرسال الرسالة"
+          ? "تعذر إرسال الرسالة تلقائياً"
           : language === "en"
-            ? "Failed to send message"
-            : "Échec de l'envoi du message",
+            ? "Could not send automatically"
+            : "Envoi automatique impossible",
         {
           description:
             language === "ar"
-              ? "يمكنك الإرسال مباشرة عبر تطبيق البريد الإلكتروني."
+              ? `اضغط لفتح تطبيق البريد وإرسال الرسالة إلى ${OWNER_EMAIL}.`
               : language === "en"
-                ? `You can send it directly to ${OWNER_EMAIL}.`
-                : `Vous pouvez envoyer directement à ${OWNER_EMAIL}.`,
+                ? `Click to open your mail app and send directly to ${OWNER_EMAIL}.`
+                : `Cliquez pour ouvrir votre messagerie et envoyer à ${OWNER_EMAIL}.`,
           action: {
-            label: language === "ar" ? "فتح البريد" : language === "en" ? "Open Mail" : "Ouvrir Mail",
+            label:
+              language === "ar"
+                ? "فتح البريد"
+                : language === "en"
+                  ? "Open Mail"
+                  : "Ouvrir Mail",
             onClick: () => {
               const link = document.createElement("a");
               link.href = mailtoHref;
@@ -297,6 +329,13 @@ export function Contact() {
                   placeholder="Décrivez votre besoin ou votre idée..."
                 />
               </div>
+
+              {sentNotice && (
+                <div className="flex items-start gap-2.5 rounded-xl bg-brand-gold/10 border border-brand-gold/30 p-3.5 text-xs sm:text-sm text-brand-gold">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{sentNotice}</span>
+                </div>
+              )}
 
               <button
                 type="submit"
