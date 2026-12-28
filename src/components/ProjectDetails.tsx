@@ -49,16 +49,16 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
   }, [lightboxOpen, screenshots.length]);
 
   return (
-    <div className="min-h-screen bg-[#05070B] text-white selection:bg-brand-cyan/30">
+    <div className="min-h-screen bg-[#05040A] text-white selection:bg-brand-gold/30">
       {/* Sticky Top Nav */}
-      <div className="sticky top-0 z-50 bg-[#05070B]/80 backdrop-blur-xl border-b border-white/5 py-4 px-6">
+      <div className="sticky top-0 z-50 bg-[#05040A]/80 backdrop-blur-xl border-b border-white/5 py-4 px-6">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <button
             onClick={onClose}
-            className="flex items-center gap-2 text-gray-400 hover:text-brand-cyan transition-colors"
+            className="flex items-center gap-2 text-gray-400 hover:text-brand-gold transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
-            <span className="text-sm font-bold uppercase tracking-widest">Back to HQ</span>
+            <span className="text-sm font-bold uppercase tracking-widest">Retour au portfolio</span>
           </button>
 
           <div className="flex items-center gap-4">
@@ -77,7 +77,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 bg-brand-cyan text-black text-xs font-black uppercase tracking-widest rounded-lg flex items-center gap-2 hover:bg-brand-cyan/90 transition-colors"
+                className="px-4 py-2 bg-brand-gold text-black text-xs font-black uppercase tracking-widest rounded-lg flex items-center gap-2 hover:bg-brand-gold/90 transition-colors"
               >
                 <span>Launch Mission</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -99,13 +99,14 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
           >
             {/* Header Badge */}
             <div className="flex items-center gap-4">
-              <span className="px-3 py-1 rounded-md bg-brand-cyan/10 text-brand-cyan text-[10px] font-black uppercase tracking-widest border border-brand-cyan/20">
+              <span className="px-3 py-1 rounded-md bg-brand-gold/10 text-brand-gold text-[10px] font-black uppercase tracking-widest border border-brand-gold/20">
                 {project.category}
               </span>
-              <span className="px-3 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-black uppercase tracking-widest border border-emerald-500/20 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Live Mission
-              </span>
+              {project.badge && (
+                <span className="px-3 py-1 rounded-md bg-brand-violet/15 text-brand-lavender text-[10px] font-mono font-bold uppercase tracking-widest border border-brand-violet/30">
+                  {project.badge}
+                </span>
+              )}
               <div className="h-px flex-1 bg-white/5" />
             </div>
 
@@ -122,14 +123,14 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             {/* Key Capabilities / Features */}
             {project.features && project.features.length > 0 && (
               <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
-                <div className="flex items-center gap-2 text-brand-cyan text-xs font-black uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-brand-gold text-xs font-black uppercase tracking-widest">
                   <Sparkles className="w-4 h-4" />
                   Key System Capabilities
                 </div>
                 <div className="grid grid-cols-1 gap-3">
                   {project.features.map((feature, i) => (
                     <div key={i} className="flex items-start gap-3 text-sm text-gray-200">
-                      <CheckCircle2 className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
                       <span>{feature}</span>
                     </div>
                   ))}
@@ -150,7 +151,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 <div className="text-[10px] text-gray-500 uppercase tracking-widest">Forks</div>
               </div>
               <div className="p-6 rounded-2xl bg-white/5 border border-white/5 text-center">
-                <Shield className="w-5 h-5 text-brand-cyan mx-auto mb-2" />
+                <Shield className="w-5 h-5 text-brand-gold mx-auto mb-2" />
                 <div className="text-xl font-bold">Stable</div>
                 <div className="text-[10px] text-gray-500 uppercase tracking-widest">Status</div>
               </div>
@@ -168,7 +169,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-brand-cyan/30 transition-colors"
+                    className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-brand-gold/30 transition-colors"
                   >
                     #{tag}
                   </span>
@@ -187,7 +188,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
               <div className="space-y-6">
                 {/* Visual Header */}
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-cyan">
+                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-gold">
                     <Smartphone className="w-4 h-4" />
                     App Preview & Photos ({activeScreenshotIdx + 1}/{screenshots.length})
                   </div>
@@ -201,9 +202,9 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 </div>
 
                 {/* Smartphone Mockup Frame */}
-                <div className="relative mx-auto max-w-[340px] sm:max-w-[380px] rounded-[44px] p-3.5 bg-gradient-to-b from-gray-700 via-gray-900 to-black border-[3px] border-white/20 shadow-[0_0_50px_rgba(0,212,255,0.15)]">
+                <div className="relative mx-auto max-w-[340px] sm:max-w-[380px] rounded-[44px] p-3.5 bg-gradient-to-b from-gray-700 via-gray-900 to-black border-[3px] border-white/20 shadow-[0_0_50px_rgba(245,185,66,0.15)]">
                   {/* Speaker Notch */}
-                  <div className="absolute top-6 left-1/2 -translate-x-1/2 w-24 h-4 bg-[#05070B] rounded-full z-30 flex items-center justify-center">
+                  <div className="absolute top-6 left-1/2 -translate-x-1/2 w-24 h-4 bg-[#05040A] rounded-full z-30 flex items-center justify-center">
                     <div className="w-10 h-1 bg-gray-700 rounded-full" />
                     <div className="w-2.5 h-2.5 bg-gray-800 rounded-full ml-3" />
                   </div>
@@ -227,7 +228,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
 
                     {/* Hover Overlay Hint */}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                      <div className="px-4 py-2 rounded-xl bg-black/80 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-widest text-brand-cyan flex items-center gap-2">
+                      <div className="px-4 py-2 rounded-xl bg-black/80 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-widest text-brand-gold flex items-center gap-2">
                         <Maximize2 className="w-4 h-4" />
                         Click to Expand
                       </div>
@@ -262,11 +263,11 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                   <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
                     <div className="flex items-center justify-between">
                       <h4 className="font-bold text-white text-base flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-brand-cyan" />
+                        <span className="w-2 h-2 rounded-full bg-brand-gold" />
                         {currentScreenshot.title}
                       </h4>
                       {currentScreenshot.titleAr && (
-                        <span className="text-xs text-brand-cyan font-bold" dir="rtl">
+                        <span className="text-xs text-brand-gold font-bold" dir="rtl">
                           {currentScreenshot.titleAr}
                         </span>
                       )}
@@ -292,7 +293,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                         onClick={() => setActiveScreenshotIdx(idx)}
                         className={`relative rounded-xl overflow-hidden aspect-[9/16] border-2 transition-all group ${
                           activeScreenshotIdx === idx
-                            ? "border-brand-cyan shadow-[0_0_15px_rgba(0,212,255,0.4)] scale-105"
+                            ? "border-brand-gold shadow-[0_0_15px_rgba(245,185,66,0.4)] scale-105"
                             : "border-white/10 opacity-50 hover:opacity-100 hover:border-white/30"
                         }`}
                       >
@@ -315,10 +316,10 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                   alt={project.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#05070B] to-transparent opacity-60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#05040A] to-transparent opacity-60" />
                 <div className="absolute bottom-8 left-8 right-8">
                   <div className="p-6 bg-black/60 backdrop-blur-xl rounded-2xl border border-white/10">
-                    <div className="text-[10px] text-brand-cyan font-black uppercase tracking-widest mb-2">Technical Brief</div>
+                    <div className="text-[10px] text-brand-gold font-black uppercase tracking-widest mb-2">Technical Brief</div>
                     <div className="text-sm text-gray-300 italic">
                       "This system implements a robust {project.category} architecture utilizing {project.tags.slice(0, 2).join(' and ')}."
                     </div>
@@ -340,7 +341,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
           >
             <div className="mb-8 flex items-center justify-between">
               <div>
-                <div className="text-brand-cyan text-xs font-black uppercase tracking-widest mb-1 flex items-center gap-2">
+                <div className="text-brand-gold text-xs font-black uppercase tracking-widest mb-1 flex items-center gap-2">
                   <Layers className="w-4 h-4" />
                   Gallery Overview
                 </div>
@@ -356,7 +357,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                     setActiveScreenshotIdx(idx);
                     setLightboxOpen(true);
                   }}
-                  className="group relative rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-brand-cyan/50 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-lg"
+                  className="group relative rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-brand-gold/50 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-lg"
                 >
                   <div className="aspect-[9/19] overflow-hidden bg-black">
                     <img
@@ -365,8 +366,8 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-3 bg-[#0A0F1E] border-t border-white/5">
-                    <div className="text-xs font-bold text-white truncate group-hover:text-brand-cyan transition-colors">
+                  <div className="p-3 bg-[#0B0816] border-t border-white/5">
+                    <div className="text-xs font-bold text-white truncate group-hover:text-brand-gold transition-colors">
                       {idx + 1}. {s.title}
                     </div>
                     {s.titleAr && (
@@ -438,14 +439,14 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="max-h-[78vh] w-auto rounded-2xl shadow-[0_0_60px_rgba(0,212,255,0.2)] object-contain border border-white/10"
+                className="max-h-[78vh] w-auto rounded-2xl shadow-[0_0_60px_rgba(245,185,66,0.2)] object-contain border border-white/10"
               />
 
               {/* Lightbox Info Bar */}
               <div className="mt-4 text-center max-w-lg">
                 <div className="text-white font-bold text-lg">{currentScreenshot.title}</div>
                 {currentScreenshot.titleAr && (
-                  <div className="text-brand-cyan text-sm font-sans" dir="rtl">{currentScreenshot.titleAr}</div>
+                  <div className="text-brand-gold text-sm font-sans" dir="rtl">{currentScreenshot.titleAr}</div>
                 )}
                 <div className="text-xs text-gray-400 mt-1">{currentScreenshot.description}</div>
               </div>

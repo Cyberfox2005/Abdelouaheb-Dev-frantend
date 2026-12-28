@@ -1,8 +1,8 @@
-import { Languages, Check } from 'lucide-react';
-import { useLanguage } from './LanguageProvider';
-import { Language } from '../translations';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useRef, useEffect } from 'react';
+import { Languages, Check } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
+import { Language } from "../translations";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
 
 export function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
@@ -10,9 +10,9 @@ export function LanguageToggle() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const languages: { code: Language; label: string; flag: string }[] = [
-    { code: 'en', label: 'English', flag: 'EN' },
-    { code: 'ar', label: 'العربية', flag: 'AR' },
-    { code: 'fr', label: 'Français', flag: 'FR' }
+    { code: "fr", label: "Français", flag: "FR" },
+    { code: "en", label: "English", flag: "EN" },
+    { code: "ar", label: "العربية", flag: "AR" },
   ];
 
   useEffect(() => {
@@ -27,25 +27,25 @@ export function LanguageToggle() {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+      <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-brand-cyan/30 transition-all text-white shadow-sm"
+        aria-label="Changer la langue"
+        className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] border border-brand-gold/25 hover:border-brand-gold/60 transition-colors text-white whitespace-nowrap shrink-0"
       >
-        <Languages className="h-4 w-4 text-brand-cyan" />
-        <span className="text-[10px] font-black tracking-widest uppercase">
-          {languages.find(l => l.code === language)?.flag}
+        <Languages className="h-4 w-4 text-brand-gold" />
+        <span className="text-[11px] font-mono font-semibold tracking-wider uppercase">
+          {languages.find((l) => l.code === language)?.flag}
         </span>
-      </motion.button>
-      
+      </button>
+
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            className="absolute top-full mt-3 right-0 bg-[#0A0F1E] border border-white/5 rounded-2xl shadow-2xl z-50 min-w-[180px] overflow-hidden p-2"
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ duration: 0.16 }}
+            className="absolute top-full mt-2.5 right-0 rtl:right-auto rtl:left-0 bg-[#0B0816] border border-brand-gold/25 rounded-xl shadow-2xl z-50 min-w-[160px] overflow-hidden p-1.5"
           >
             {languages.map((lang) => (
               <button
@@ -54,19 +54,17 @@ export function LanguageToggle() {
                   setLanguage(lang.code);
                   setIsOpen(false);
                 }}
-                className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg transition-colors text-sm ${
                   language === lang.code
-                    ? 'bg-brand-cyan/10 text-brand-cyan'
-                    : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                    ? "bg-brand-gold/15 text-brand-gold font-semibold"
+                    : "text-gray-300 hover:bg-white/5 hover:text-white"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="text-[10px] font-bold opacity-50">{lang.flag}</span>
-                  <span className="text-sm font-bold tracking-tight">{lang.label}</span>
-                </div>
-                {language === lang.code && (
-                  <Check className="h-4 w-4" />
-                )}
+                <span className="flex items-center gap-2.5">
+                  <span className="text-[10px] font-mono opacity-70">{lang.flag}</span>
+                  <span>{lang.label}</span>
+                </span>
+                {language === lang.code && <Check className="h-3.5 w-3.5" />}
               </button>
             ))}
           </motion.div>

@@ -1,132 +1,128 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { skillsData, SkillItem } from "../data/skillsData";
-import { useLanguage } from "./LanguageProvider";
+import { motion } from "framer-motion";
+import { Code2, Database, Layers, Palette } from "lucide-react";
+import { skillGroups, skillsData, SkillCategory } from "../data/skillsData";
 import { TechLogos } from "./TechLogos";
-import { Shield, Zap, Cpu, Code2, Globe, Layers } from "lucide-react";
+import { useState } from "react";
+
+const groupIcons: Record<SkillCategory, typeof Code2> = {
+  FullStack: Layers,
+  UIUX: Palette,
+  SystemsDB: Database,
+  Languages: Code2,
+};
 
 export function Skills() {
-  const { t } = useLanguage();
-  const [activeCategory, setActiveCategory] = useState<SkillItem["category"] | "All">("All");
+  const [activeCategory, setActiveCategory] = useState<SkillCategory | "All">("All");
 
-  const categories: { id: SkillItem["category"] | "All"; label: string; icon: any }[] = [
-    { id: "All", label: "Unified Intelligence", icon: Globe },
-    { id: "CrossPlatform", label: "Mobile / Cross-Platform", icon: Zap },
-    { id: "Backend", label: "Backend & Cloud", icon: Cpu },
-    { id: "Frontend", label: "Frontend Engineering", icon: Code2 },
-    { id: "Systems", label: "Systems & Low-Level", icon: Shield },
-    { id: "DevOps", label: "DevOps & Tooling", icon: Layers },
-  ];
-
-  const filteredSkills = skillsData.filter(s => activeCategory === "All" ? true : s.category === activeCategory);
+  const filteredLogos = skillsData.filter((s) =>
+    activeCategory === "All" ? true : s.category === activeCategory
+  );
 
   return (
-    <section id="skills" className="py-32 bg-[#05070B] relative overflow-hidden">
-      {/* Background visual atmosphere */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,212,255,0.05),transparent_70%)]" />
+    <section id="skills" className="py-24 sm:py-32 relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-14 text-left rtl:text-right"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <span className="h-[2px] w-10 bg-brand-gold" />
+            <span className="font-mono text-xs uppercase tracking-[0.28em] text-brand-gold">
+              Stack Technique
+            </span>
+          </div>
+          <h2 className="font-display text-4xl sm:text-6xl font-black uppercase tracking-tight text-white">
+            Compétences <span className="text-cosmic-gradient">Clés</span>
+          </h2>
+        </motion.div>
 
-      <div className="container mx-auto px-4 max-w-7xl relative z-10">
-        <div className="text-center mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/5 bg-white/[0.02] backdrop-blur-md mb-6"
-          >
-            <Zap className="w-4 h-4 text-brand-cyan" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-400">Engineering Headquarters</span>
-          </motion.div>
+        {/* 4 Structured CV Competency Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+          {skillGroups.map((group, idx) => {
+            const Icon = groupIcons[group.id];
+            return (
+              <motion.div
+                key={group.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.06 }}
+                className="hud-card rounded-2xl p-7 text-left rtl:text-right"
+              >
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold shrink-0">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-bold text-white text-lg sm:text-xl">
+                      {group.label}
+                    </h3>
+                  </div>
+                </div>
+                <p className="text-sm text-gray-400 leading-relaxed mb-5">{group.summary}</p>
+                <p className="text-sm text-gray-200 leading-relaxed font-medium">
+                  {group.items.join(" · ")}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-5xl sm:text-7xl font-black text-white mb-12 uppercase tracking-tighter"
-          >
-            Technological <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-purple">Arsenal</span>
-          </motion.h2>
-
-          <div className="flex flex-wrap justify-center gap-3">
-            {categories.map((cat) => (
+        {/* Interactive Tech Logo Showcase */}
+        <div className="pt-8 border-t border-brand-gold/10">
+          <div className="flex flex-wrap items-center gap-2.5 mb-8">
+            <button
+              onClick={() => setActiveCategory("All")}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap shrink-0 border ${
+                activeCategory === "All"
+                  ? "bg-brand-gold text-[#090612] border-brand-gold"
+                  : "bg-white/[0.03] text-gray-300 border-white/10 hover:border-brand-gold/40 hover:text-brand-gold"
+              }`}
+            >
+              Tout voir
+            </button>
+            {skillGroups.map((group) => (
               <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-3 px-6 py-3.5 rounded-2xl text-[10px] font-black tracking-widest uppercase transition-all duration-500 border ${
-                  activeCategory === cat.id
-                    ? "bg-brand-cyan text-black border-brand-cyan shadow-[0_0_40px_rgba(0,212,255,0.3)]"
-                    : "bg-transparent text-gray-500 border-white/5 hover:border-brand-cyan/20 hover:text-white"
+                key={group.id}
+                onClick={() => setActiveCategory(group.id)}
+                className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap shrink-0 border ${
+                  activeCategory === group.id
+                    ? "bg-brand-gold text-[#090612] border-brand-gold"
+                    : "bg-white/[0.03] text-gray-300 border-white/10 hover:border-brand-gold/40 hover:text-brand-gold"
                 }`}
               >
-                <cat.icon className="w-4 h-4" />
-                {cat.label}
+                {group.label}
               </button>
             ))}
           </div>
-        </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredSkills.map((skill, i) => (
-              <SkillCard key={skill.name} skill={skill} index={i} />
-            ))}
-          </AnimatePresence>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {filteredLogos.map((skill) => {
+              const LogoComponent = (skill.logoId && (TechLogos as any)[skill.logoId]) || TechLogos.React;
+              return (
+                <motion.div
+                  key={skill.name}
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  whileHover={{ y: -4 }}
+                  className="group rounded-xl p-4 bg-[#0B0816]/85 border border-white/10 hover:border-brand-gold/45 transition-all flex flex-col items-center justify-center gap-3 text-center"
+                >
+                  <div className="w-11 h-11 flex items-center justify-center">
+                    <LogoComponent className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300" />
+                  </div>
+                  <span className="text-xs font-semibold text-gray-200 group-hover:text-brand-gold transition-colors">
+                    {skill.name}
+                  </span>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function SkillCard({ skill, index }: { skill: SkillItem; index: number }) {
-  const LogoComponent = (TechLogos as any)[skill.logoId] || TechLogos.React;
-
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.9, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.9, y: -20 }}
-      transition={{ duration: 0.5, delay: index * 0.05 }}
-      whileHover={{ y: -10 }}
-      className="group relative"
-    >
-      <div className="relative h-full p-8 rounded-3xl bg-[#0A0F1E] border border-white/5 overflow-hidden transition-all duration-500 group-hover:border-brand-cyan/30 group-hover:shadow-[0_0_30px_rgba(0,212,255,0.1)]">
-        {/* Hover Ambient Light */}
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-cyan/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-        {/* Tech Logo Frame */}
-        <div className="relative z-10 w-20 h-20 mb-8 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 group-hover:border-brand-cyan/40 group-hover:bg-white/[0.06] transition-all duration-500 shadow-inner flex items-center justify-center group-hover:scale-110">
-           <LogoComponent className="w-full h-full object-contain drop-shadow-[0_0_12px_rgba(255,255,255,0.15)]" />
-           {/* Logo Glow */}
-           <div className="absolute inset-0 blur-xl opacity-0 group-hover:opacity-30 transition-opacity">
-              <LogoComponent className="w-full h-full" />
-           </div>
-        </div>
-
-        <div className="relative z-10">
-          <h3 className="text-lg font-black text-white mb-2 group-hover:text-brand-cyan transition-colors uppercase tracking-tight">
-            {skill.name}
-          </h3>
-          <div className="text-[9px] font-mono text-gray-500 uppercase tracking-widest mb-4 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Completed
-            </span>
-            <span className="text-brand-cyan font-bold font-mono">100%</span>
-          </div>
-
-          {/* Minimalist Progress Bar */}
-          <div className="w-full h-[2px] bg-white/5 rounded-full overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              whileInView={{ width: `${skill.level}%` }}
-              transition={{ duration: 1.5, delay: 0.3 }}
-              className="h-full bg-gradient-to-r from-brand-cyan to-brand-purple shadow-[0_0_10px_#00D4FF]"
-            />
-          </div>
-        </div>
-
-        {/* Glossy Corner Refraction */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-white/[0.02] rotate-45 translate-x-16 -translate-y-16 pointer-events-none" />
-      </div>
-    </motion.div>
   );
 }

@@ -5,7 +5,7 @@
   import path from 'path';
 
   export default defineConfig({
-    base: '/Abdelouaheb-Dev-frantend/',
+    base: '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
@@ -59,7 +59,8 @@
       outDir: 'build',
     },
     server: {
+      host: '0.0.0.0',
       port: 3000,
-      open: true,
+      allowedHosts: true,
     },
   });

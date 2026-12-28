@@ -40,14 +40,14 @@ export function ProjectsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#05070B] transition-colors duration-500">
+    <div className="min-h-screen bg-[#05040A] transition-colors duration-500">
       <TopNav />
       
       <main className="pt-32 pb-24 container mx-auto px-6">
         <div className="max-w-7xl mx-auto">
           <Link 
             to="/" 
-            className="inline-flex items-center text-brand-cyan hover:text-brand-purple transition-colors mb-12 group"
+            className="inline-flex items-center text-brand-gold hover:text-brand-purple transition-colors mb-12 group"
           >
             <ArrowLeft className="mr-2 h-5 w-5 group-hover:-translate-x-1 transition-transform" />
             Back to HQ
@@ -57,9 +57,9 @@ export function ProjectsPage() {
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-6 bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-purple bg-clip-text text-transparent text-5xl md:text-7xl font-black uppercase tracking-tighter"
+              className="mb-6 text-gold-gradient text-5xl md:text-7xl font-black uppercase tracking-tighter"
             >
-              Full Repository <span className="text-white">Index</span>
+              Index <span className="text-white">GitHub</span>
             </motion.h1>
             <p className="text-gray-500 max-w-2xl mx-auto text-lg">
               Explore the complete technical manifest of my digital engineering missions, synchronized directly from GitHub.
@@ -68,7 +68,7 @@ export function ProjectsPage() {
 
           {loading ? (
             <div className="flex justify-center py-20">
-              <div className="w-12 h-12 border-2 border-brand-cyan/20 border-t-brand-cyan rounded-full animate-spin" />
+              <div className="w-12 h-12 border-2 border-brand-gold/20 border-t-brand-gold rounded-full animate-spin" />
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -79,10 +79,10 @@ export function ProjectsPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05 }}
-                    className="group relative rounded-3xl bg-[#0A0F1E] border border-white/5 p-8 hover:border-brand-cyan/30 transition-all flex flex-col h-[300px]"
+                    className="group relative rounded-3xl bg-[#0B0816] border border-white/5 p-8 hover:border-brand-gold/30 transition-all flex flex-col h-[300px]"
                   >
                     <div className="flex items-center justify-between mb-6">
-                      <div className="p-3 rounded-xl bg-brand-cyan/10 text-brand-cyan">
+                      <div className="p-3 rounded-xl bg-brand-gold/10 text-brand-gold">
                         <Github className="w-5 h-5" />
                       </div>
                       <div className="flex items-center gap-4 text-gray-500 text-xs font-mono">
@@ -95,7 +95,7 @@ export function ProjectsPage() {
                       </div>
                     </div>
 
-                    <h3 className="text-xl font-bold text-white mb-3 group-hover:text-brand-cyan transition-colors line-clamp-1">
+                    <h3 className="text-xl font-bold text-white mb-3 group-hover:text-brand-gold transition-colors line-clamp-1">
                       {repo.name.replace(/-/g, ' ')}
                     </h3>
 
@@ -114,7 +114,7 @@ export function ProjectsPage() {
                             href={repo.homepage}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 rounded-lg bg-brand-cyan/10 text-brand-cyan hover:bg-brand-cyan hover:text-black transition-all"
+                            className="p-2 rounded-lg bg-brand-gold/10 text-brand-gold hover:bg-brand-gold hover:text-black transition-all"
                           >
                             <ExternalLink className="w-4 h-4" />
                           </a>
@@ -131,7 +131,7 @@ export function ProjectsPage() {
                     </div>
 
                     {/* Glossy Overlay */}
-                    <div className="absolute inset-0 rounded-3xl border border-transparent group-hover:border-brand-cyan/20 pointer-events-none transition-all" />
+                    <div className="absolute inset-0 rounded-3xl border border-transparent group-hover:border-brand-gold/20 pointer-events-none transition-all" />
                   </motion.div>
                 ))}
               </AnimatePresence>

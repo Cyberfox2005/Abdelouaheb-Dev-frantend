@@ -1,102 +1,138 @@
 import { motion } from "framer-motion";
-import { Cpu, Code, Layers, Smartphone, Terminal } from "lucide-react";
-import { useLanguage } from "./LanguageProvider";
+import { Briefcase, Compass } from "lucide-react";
 
 export function Experience() {
-  const { t } = useLanguage();
+  const experiences = [
+    {
+      period: "À partir de février 2027",
+      role: "Stagiaire de fin d'études",
+      org: "Ooredoo",
+      desc: "Stage de fin d'études en ingénierie web / mobile et systèmes d'information au sein d'Ooredoo Algérie.",
+      highlight: true,
+    },
+    {
+      period: "2025 – Présent",
+      role: "Développeur Freelance Full-Stack, WordPress & Mobile",
+      org: "Upwork, Mostaql (مستقل) & Clients directs",
+      desc: "Conception et déploiement d'applications web sur mesure, sites WordPress, applications mobiles et architectures systèmes, du cahier des charges jusqu'à la mise en production.",
+      highlight: false,
+    },
+  ];
+
   const roadmap = [
     {
-      year: "2021",
-      title: "Core Foundations",
-      desc: "Deep dive into Java & Algorithm design. Mastering the fundamentals of computer science.",
-      icon: Terminal,
-      color: "#3B82F6"
+      year: "2026",
+      desc: "Développement Full-Stack, C++ avancé et initiation au Game Development.",
     },
     {
-      year: "2022",
-      title: "Mobile Revolution",
-      desc: "Pioneering Flutter applications. Building seamless cross-platform experiences.",
-      icon: Smartphone,
-      color: "#00D4FF"
-    },
-    {
-      year: "2023",
-      title: "Backend Architecture",
-      desc: "Scaling with Django & Laravel. Implementing robust server-side logic and APIs.",
-      icon: Cpu,
-      color: "#7C3AED"
+      year: "2025",
+      desc: "Extension vers le développement mobile, WordPress et consolidation des stacks.",
     },
     {
       year: "2024",
-      title: "Enterprise Ecosystems",
-      desc: "Architecting with Spring Boot. Building high-performance microservices.",
-      icon: Layers,
-      color: "#A855F7"
+      desc: "Linux et développement web avec frameworks JavaScript.",
     },
     {
-      year: "Future",
-      title: "The Digital Frontier",
-      desc: "Exploring AI integration & Cloud Native Engineering. Building the future of tech.",
-      icon: Code,
-      color: "#FFFFFF"
-    }
+      year: "2023",
+      desc: "Approfondissement de la programmation orientée objet (POO / OOP).",
+    },
+    {
+      year: "2021–2022",
+      desc: "Développement web, Python et JavaScript (dont création de mini-jeux en JS).",
+    },
+    {
+      year: "2019–2020",
+      desc: "Initiation à l'informatique (Python, Pascal), matériel (Hardware) et administration des systèmes d'exploitation.",
+    },
   ];
 
   return (
-    <section id="experience" className="py-32 bg-[#05070B] relative overflow-hidden">
-      <div className="container mx-auto px-4 max-w-5xl relative z-10">
-
-        <div className="text-center mb-24">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-4xl sm:text-6xl font-black text-white mb-6 uppercase tracking-tight"
-          >
-            Evolutionary <span className="text-brand-cyan">{t("experienceTitle")}</span>
-          </motion.h2>
-          <p className="text-gray-500 uppercase tracking-widest text-xs font-bold">The journey of a software architect</p>
-        </div>
-
-        <div className="relative">
-          {/* Vertical Line */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-brand-cyan via-brand-purple to-transparent opacity-20 hidden md:block" />
-
-          <div className="space-y-24">
-            {roadmap.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className={`relative flex flex-col md:flex-row items-center gap-12 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
-              >
-                {/* Content */}
-                <div className={`flex-1 w-full text-center ${i % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                  <div className="text-brand-cyan font-mono text-sm mb-2 tracking-[0.3em] font-bold">{item.year}</div>
-                  <h3 className="text-2xl font-black text-white mb-4 uppercase">{item.title}</h3>
-                  <p className="text-gray-500 leading-relaxed max-w-md mx-auto md:mx-0">
-                    {item.desc}
-                  </p>
-                </div>
-
-                {/* Central Orb */}
-                <div className="relative z-10">
-                  <motion.div
-                    whileHover={{ scale: 1.2 }}
-                    className="w-16 h-16 rounded-2xl bg-[#0A0F1E] border border-white/10 flex items-center justify-center text-white shadow-2xl relative overflow-hidden"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent" />
-                    <item.icon className="w-7 h-7" style={{ color: item.color }} />
-                  </motion.div>
-                  {/* Pulse Effect */}
-                  <div className="absolute inset-0 bg-brand-cyan/20 rounded-2xl blur-xl animate-pulse" />
-                </div>
-
-                {/* Spacer */}
-                <div className="flex-1 hidden md:block" />
-              </motion.div>
-            ))}
+    <section id="experience" className="py-24 sm:py-32 relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-14 text-left rtl:text-right"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <span className="h-[2px] w-10 bg-brand-gold" />
+            <span className="font-mono text-xs uppercase tracking-[0.28em] text-brand-gold">
+              2019 – Présent
+            </span>
           </div>
+          <h2 className="font-display text-4xl sm:text-6xl font-black uppercase tracking-tight text-white">
+            Expérience & <span className="text-gold-gradient">Parcours</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Expérience Professionnelle */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-5 space-y-6 text-left rtl:text-right"
+          >
+            <div className="flex items-center gap-2.5 text-brand-gold text-xs font-mono uppercase tracking-[0.24em] mb-2">
+              <Briefcase className="w-4 h-4" />
+              <span>Expérience professionnelle</span>
+            </div>
+
+            {experiences.map((exp) => (
+              <div
+                key={exp.org}
+                className={`hud-card rounded-2xl p-7 ${
+                  exp.highlight ? "border-brand-gold/40" : ""
+                }`}
+              >
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-brand-gold mb-2">
+                  {exp.period}
+                </div>
+                <h3 className="font-display text-xl font-bold text-white leading-snug">
+                  {exp.role}
+                </h3>
+                <div className="text-sm font-semibold text-brand-lavender mt-1 mb-3">
+                  {exp.org}
+                </div>
+                <p className="text-sm text-gray-300 leading-relaxed">{exp.desc}</p>
+              </div>
+            ))}
+          </motion.div>
+
+          {/* Parcours technique & Auto-formation continue (2019 – Présent) */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="lg:col-span-7 hud-card rounded-2xl p-8 sm:p-10 text-left rtl:text-right"
+          >
+            <div className="flex items-center gap-2.5 text-brand-violet text-xs font-mono uppercase tracking-[0.24em] mb-8">
+              <Compass className="w-4 h-4" />
+              <span>Parcours technique & Auto-formation continue</span>
+            </div>
+
+            <div className="relative space-y-6 before:content-[''] before:absolute before:top-2 before:bottom-2 before:left-[11px] rtl:before:left-auto rtl:before:right-[11px] before:w-px before:bg-gradient-to-b before:from-brand-gold before:via-brand-violet before:to-transparent">
+              {roadmap.map((item, idx) => (
+                <motion.div
+                  key={item.year}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.05 }}
+                  className="relative pl-10 rtl:pl-0 rtl:pr-10 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5"
+                >
+                  <span className="absolute left-[5px] rtl:left-auto rtl:right-[5px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#090612] border-2 border-brand-gold shadow-[0_0_12px_rgba(245,185,66,0.55)]" />
+                  <span className="font-mono text-sm font-bold text-brand-gold shrink-0 w-24">
+                    {item.year}
+                  </span>
+                  <p className="text-sm sm:text-base text-gray-200 leading-relaxed">{item.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

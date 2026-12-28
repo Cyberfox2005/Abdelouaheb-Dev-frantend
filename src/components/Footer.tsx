@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Mail, Phone } from "lucide-react";
 import { YDVerticalLogo } from "./BrandAssets";
 
 export function Footer() {
@@ -8,59 +8,58 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#05070B] border-t border-white/5 py-24 relative overflow-hidden">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="flex flex-col items-center gap-16">
-          
-          {/* Central Logo Lockup */}
+    <footer className="relative border-t border-brand-gold/15 bg-[#05040A]/90 py-20 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+        <div className="flex flex-col items-center gap-12">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <YDVerticalLogo size={100} />
+            <YDVerticalLogo size={88} />
           </motion.div>
 
-          <div className="flex flex-col md:flex-row items-center justify-between w-full gap-12 border-t border-white/5 pt-12">
+          <div className="hud-divider w-full" />
 
-            {/* Social Links */}
-            <div className="flex items-center gap-8">
+          <div className="flex flex-col md:flex-row items-center justify-between w-full gap-6">
+            <div className="flex items-center gap-5">
               {[
-                { icon: Github, href: "https://github.com/Cyberfox2005", label: "Github" },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/abdelouhab-benachi-4628632b0/", label: "LinkedIn" },
-                { icon: Mail, href: "mailto:ben689533@gmail.com", label: "Mail" }
-              ].map((social, i) => (
-                <motion.a
-                  key={i}
+                { icon: Github, href: "https://github.com/Cyberfox2005", label: "GitHub" },
+                {
+                  icon: Linkedin,
+                  href: "https://www.linkedin.com/in/abdelouhab-benachi-4628632b0/",
+                  label: "LinkedIn",
+                },
+                { icon: Mail, href: "mailto:ben689533@gmail.com", label: "Email" },
+                { icon: Phone, href: "tel:+213553120173", label: "Téléphone" },
+              ].map((social) => (
+                <a
+                  key={social.label}
                   href={social.href}
-                  target="_blank"
-                  whileHover={{ scale: 1.2, color: "#00D4FF" }}
-                  className="text-gray-500 transition-colors"
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={social.label}
+                  className="text-gray-400 hover:text-brand-gold hover:-translate-y-0.5 transition-all"
                 >
-                  <social.icon className="w-6 h-6" />
-                </motion.a>
+                  <social.icon className="w-5 h-5" />
+                </a>
               ))}
             </div>
 
-            <div className="text-gray-600 text-[10px] font-mono uppercase tracking-[0.3em]">
-              Precision Software Engineering © 2026
+            <div className="text-gray-400 text-xs font-mono tracking-wider text-center">
+              © 2026 ABDO · Abdelouaheb Benachi · CYBERFOX2005
             </div>
 
-            {/* Back to Top */}
-            <motion.button
+            <button
               onClick={scrollToTop}
-              whileHover={{ y: -5, boxShadow: "0 0 20px rgba(0, 212, 255, 0.3)" }}
-              className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-cyan transition-all"
+              aria-label="Retour en haut"
+              className="w-12 h-12 rounded-xl bg-white/[0.04] border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-[#090612] hover:-translate-y-1 transition-all"
             >
-              <ArrowUp className="w-6 h-6" />
-            </motion.button>
+              <ArrowUp className="w-5 h-5" />
+            </button>
           </div>
         </div>
       </div>
-
-      {/* Background decoration */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80vw] h-px bg-gradient-to-r from-transparent via-brand-cyan/20 to-transparent" />
     </footer>
   );
 }

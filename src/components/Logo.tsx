@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { YDMonogram } from "./BrandAssets";
-import cinematicLogo from "../assets/9924fd72bc599674567ae61e63466315b12bb425.png";
+import { BRAND_ARTWORK_URL, YDMonogram } from "./BrandAssets";
 
 interface LogoProps {
   className?: string;
@@ -8,40 +7,37 @@ interface LogoProps {
   size?: number;
 }
 
-export function Logo({ className, variant = "minimal", size }: LogoProps) {
+export function Logo({ className = "", variant = "minimal", size = 40 }: LogoProps) {
   if (variant === "cinematic") {
     return (
       <motion.div
-        className={`relative flex items-center justify-center rounded-full border-2 border-brand-cyan/30 p-2 overflow-hidden shadow-[0_0_30px_rgba(0,212,255,0.2)] bg-[#05070B] ${className}`}
-        whileHover={{ scale: 1.05, borderColor: "rgba(0, 212, 255, 0.6)" }}
-        whileTap={{ scale: 0.95 }}
+        className={`relative flex items-center justify-center rounded-3xl p-2 bg-[#06040D]/90 border border-brand-gold/40 shadow-[0_0_55px_rgba(168,85,247,0.28),0_0_30px_rgba(245,185,66,0.2)] overflow-hidden ${className}`}
+        whileHover={{ scale: 1.02 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
       >
-        {/* Background Glow */}
-        <div className="absolute inset-0 bg-brand-cyan/10 rounded-full blur-2xl animate-pulse" />
+        {/* Corner HUD brackets */}
+        <span className="pointer-events-none absolute top-0 left-0 w-7 h-7 border-t-2 border-l-2 border-brand-gold rounded-tl-3xl z-20" />
+        <span className="pointer-events-none absolute top-0 right-0 w-7 h-7 border-t-2 border-r-2 border-brand-violet rounded-tr-3xl z-20" />
+        <span className="pointer-events-none absolute bottom-0 left-0 w-7 h-7 border-b-2 border-l-2 border-brand-violet rounded-bl-3xl z-20" />
+        <span className="pointer-events-none absolute bottom-0 right-0 w-7 h-7 border-b-2 border-r-2 border-brand-gold rounded-br-3xl z-20" />
 
         <img
-          src={cinematicLogo}
-          alt="YUGURTHA DEV Cinematic Emblem"
-          className="relative z-10 w-full h-full object-cover rounded-full filter brightness-110 contrast-110"
+          src={BRAND_ARTWORK_URL}
+          alt="ABDO — AD metallic gold emblem over cosmic black hole"
+          referrerPolicy="no-referrer"
+          className="relative z-10 w-full h-full object-cover rounded-2xl"
         />
 
-        {/* Inner Spinning Ring */}
-        <motion.div
-          className="absolute inset-1 border border-dashed border-brand-cyan/20 rounded-full"
-          initial={{ rotate: 0 }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        {/* Subtle warm-violet vignette blending artwork cleanly */}
+        <div
+          className="pointer-events-none absolute inset-0 z-10 rounded-3xl"
+          style={{
+            background: "radial-gradient(circle at 50% 45%, transparent 52%, rgba(5,4,10,0.45) 100%)",
+          }}
         />
       </motion.div>
     );
   }
 
-  return (
-    <YDMonogram
-      className={className}
-      size={size}
-      color="#00D4FF"
-      glow
-    />
-  );
+  return <YDMonogram className={className} size={size} glow />;
 }

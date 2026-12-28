@@ -16,15 +16,15 @@ import { TopNav } from "./components/TopNav";
 import { ProjectPage } from "./pages/ProjectPage";
 import { AnimatedBackground } from "./components/AnimatedBackground";
 import { IntroLoader } from "./components/IntroLoader";
-import { CustomCursor } from "./components/CustomCursor";
+import { ScrollProgress } from "./components/ScrollProgress";
 import { Toaster } from "./components/ui/sonner";
 
 function AppContent() {
   return (
-    <Router basename="/Abdelouaheb-Dev-frantend">
-      <div className="min-h-screen bg-background text-foreground selection:bg-brand-cyan/30 selection:text-white">
+    <Router>
+      <div className="min-h-screen bg-background text-foreground selection:bg-brand-gold/30 selection:text-white">
         <IntroLoader />
-        <CustomCursor />
+        <ScrollProgress />
         <AnimatedBackground />
         <TopNav />
         <Routes>

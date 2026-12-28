@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, FileText, Sparkles } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { LanguageToggle } from "./LanguageToggle";
 import { useLanguage } from "./LanguageProvider";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,10 +13,10 @@ export function TopNav() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
 
       const sections = ["home", "about", "skills", "experience", "services", "projects", "contact"];
-      const scrollPosition = window.scrollY + 200;
+      const scrollPosition = window.scrollY + 220;
 
       for (const section of sections) {
         const element = document.getElementById(section);
@@ -31,7 +31,7 @@ export function TopNav() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -46,53 +46,48 @@ export function TopNav() {
   };
 
   const navLinks = [
-    { id: "home", label: t("home") },
     { id: "about", label: t("about") },
     { id: "skills", label: t("skills") },
     { id: "experience", label: t("experienceTitle") },
     { id: "services", label: t("services") },
     { id: "projects", label: t("projects") },
-    { id: "contact", label: t("contact") },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "py-3 bg-background/80 backdrop-blur-xl border-b border-white/5 shadow-2xl shadow-black/20"
-          : "py-6 bg-transparent"
+          ? "py-3 bg-[#05040A]/88 backdrop-blur-xl border-b border-brand-gold/15 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)]"
+          : "py-5 bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex items-center justify-between">
-        {/* Logo / Branding */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex items-center justify-between gap-4">
+        {/* Zone 1: Brand Mark */}
         <button
           onClick={() => scrollToSection("home")}
-          className="flex items-center gap-3 group text-left focus:outline-none"
-          aria-label="Yugurtha Dev HQ - Return to Top"
+          className="flex items-center group focus:outline-none shrink-0"
+          aria-label="ABDO — Retour en haut"
         >
-          <YDHorizontalLogo size={40} className="group-hover:scale-105 transition-transform duration-300" />
+          <YDHorizontalLogo size={38} className="group-hover:scale-[1.03] transition-transform duration-300" />
         </button>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10 backdrop-blur-md">
+        {/* Zone 2: Clean Single-Line Nav Links */}
+        <nav className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#0C0818]/75 border border-brand-gold/15 backdrop-blur-md">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                aria-label={`Navigate to ${link.label}`}
-                className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
-                  isActive
-                    ? "text-white"
-                    : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                  isActive ? "text-[#090612] font-semibold" : "text-gray-300 hover:text-brand-gold"
                 }`}
               >
                 {isActive && (
-                  <motion.div
+                  <motion.span
                     layoutId="activeNavTab"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-cyan)] to-[var(--brand-purple)] shadow-md"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FCE08B] via-[#F5B942] to-[#E69A28] shadow-[0_2px_16px_rgba(245,185,66,0.4)]"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
                   />
                 )}
                 <span className="relative z-10">{link.label}</span>
@@ -101,71 +96,55 @@ export function TopNav() {
           })}
         </nav>
 
-        {/* Action Controls & Resume Button */}
-        <div className="hidden lg:flex items-center gap-4">
+        {/* Zone 3: Language + Primary Contact CTA */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <LanguageToggle />
-
-          {/* Resume Download CTA */}
-          <a
-            href="https://github.com/Cyberfox2005"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-[var(--brand-cyan)] to-[var(--brand-purple)] text-white font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg hover:shadow-[var(--brand-cyan)]/25 hover:scale-105 active:scale-95 transition-all duration-300"
+          <button
+            onClick={() => scrollToSection("contact")}
+            className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap shrink-0"
           >
-            <FileText className="w-4 h-4" />
-            <span>Resume / CV</span>
-          </a>
+            <span>{t("contact")}</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </button>
         </div>
 
-        {/* Mobile Controls & Hamburger Toggle */}
-        <div className="flex lg:hidden items-center gap-2">
+        {/* Mobile Controls */}
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <LanguageToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl bg-white/5 text-gray-200 hover:bg-white/10 transition-colors"
-            aria-label="Toggle Menu"
+            className="p-2.5 rounded-xl bg-white/5 border border-brand-gold/20 text-brand-gold hover:bg-brand-gold/10 transition-colors"
+            aria-label="Ouvrir le menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="lg:hidden bg-background/95 backdrop-blur-2xl border-b border-white/5 px-4 pt-4 pb-6 overflow-hidden"
+            transition={{ duration: 0.25 }}
+            className="lg:hidden bg-[#07050E]/96 backdrop-blur-2xl border-b border-brand-gold/20 px-5 pt-4 pb-6 overflow-hidden"
           >
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
+            <div className="flex flex-col gap-1.5">
+              {[{ id: "home", label: t("home") }, ...navLinks, { id: "contact", label: t("contact") }].map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className={`px-4 py-3 text-left rounded-xl font-medium text-base transition-colors ${
+                  className={`px-4 py-3 text-left rtl:text-right rounded-xl font-medium text-base transition-colors ${
                     activeSection === link.id
-                      ? "bg-brand-cyan/20 text-brand-cyan font-bold"
-                  : "text-gray-300 hover:bg-white/5"
+                      ? "bg-brand-gold/15 text-brand-gold font-semibold border border-brand-gold/30"
+                      : "text-gray-200 hover:bg-white/5"
                   }`}
                 >
                   {link.label}
                 </button>
               ))}
-
-              <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-                <LanguageToggle />
-                <a
-                  href="https://github.com/Cyberfox2005"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-[var(--brand-cyan)] to-[var(--brand-purple)] text-white font-semibold text-sm shadow-md"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>Resume / CV</span>
-                </a>
-              </div>
             </div>
           </motion.div>
         )}

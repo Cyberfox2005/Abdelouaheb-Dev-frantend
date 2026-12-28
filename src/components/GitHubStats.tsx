@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Github, Star, GitFork, Users, Code } from "lucide-react";
+import { Code, Github, Star, Users } from "lucide-react";
 
 interface GitHubData {
   public_repos: number;
@@ -14,9 +14,11 @@ export function GitHubStats() {
 
   useEffect(() => {
     fetch("https://api.github.com/users/Cyberfox2005")
-      .then(res => res.json())
-      .then((data: GitHubData) => {
-        setStats(data);
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: GitHubData | null) => {
+        if (data && typeof data.public_repos === "number") {
+          setStats(data);
+        }
         setLoading(false);
       })
       .catch(() => setLoading(false));
@@ -25,34 +27,32 @@ export function GitHubStats() {
   if (loading || !stats) return null;
 
   const cards = [
-    { label: "Repositories", value: stats.public_repos, icon: Github, color: "#00D4FF" },
-    { label: "Followers", value: stats.followers, icon: Users, color: "#7C3AED" },
-    { label: "Stars Earned", value: "150+", icon: Star, color: "#F59E0B" },
-    { label: "Gists", value: stats.public_gists, icon: Code, color: "#3B82F6" }
+    { label: "Dépôts GitHub", value: stats.public_repos, icon: Github },
+    { label: "Followers", value: stats.followers, icon: Users },
+    { label: "Record PHP S3", value: "20/20", icon: Star },
+    { label: "Gists", value: stats.public_gists, icon: Code },
   ];
 
   return (
-    <section className="py-24 bg-[#05070B] relative overflow-hidden">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+    <section className="py-14 sm:py-20 relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
           {cards.map((card, i) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
+              key={card.label}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className="p-8 rounded-3xl bg-[#0A0F1E] border border-white/5 flex flex-col items-center text-center group hover:border-brand-cyan/20 transition-all"
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.06 }}
+              className="hud-card rounded-2xl p-6 sm:p-7 flex flex-col items-center text-center group"
             >
-              <div
-                className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:scale-110"
-                style={{ backgroundColor: `${card.color}10`, color: card.color }}
-              >
-                <card.icon className="w-6 h-6" />
+              <div className="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold mb-4 group-hover:scale-105 transition-transform">
+                <card.icon className="w-5 h-5" />
               </div>
-              <div className="text-4xl font-black text-white mb-2 tracking-tighter">
+              <div className="font-display text-3xl sm:text-4xl font-black text-gold-gradient mb-1">
                 {card.value}
               </div>
-              <div className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">
+              <div className="text-[11px] text-gray-400 uppercase tracking-wider font-mono">
                 {card.label}
               </div>
             </motion.div>

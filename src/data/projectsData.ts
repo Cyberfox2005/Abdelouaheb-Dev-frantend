@@ -15,7 +15,8 @@ export interface ProjectScreenshot {
 export interface Project {
   id: string;
   title: string;
-  category: "frontend" | "fullstack" | "mobile" | "system";
+  subtitle?: string;
+  category: "fullstack" | "mobile" | "frontend" | "system" | "ai";
   description: string;
   longDescription: string;
   image: string;
@@ -27,167 +28,261 @@ export interface Project {
   stars?: number;
   forks?: number;
   features?: string[];
+  badge?: string;
 }
 
 export const projectsData: Project[] = [
   {
+    id: "carelink-ecosystem",
+    title: "Écosystème CareLink",
+    subtitle: "Gestion hospitalière multipilotes",
+    category: "fullstack",
+    badge: "Flagship",
+    description:
+      "Système de gestion hospitalière complet : backend Java/Jakarta EE (CoreLink-Backend), application mobile Kotlin (CoreLink-App), interface web React et UI Dart.",
+    longDescription:
+      "L'écosystème CareLink réunit quatre modules coordonnés pour digitaliser la gestion hospitalière :\n\n• CoreLink-Backend (Java / Jakarta EE) : API REST robuste gérant dossiers patients, rendez-vous, médecins et services.\n• CoreLink-App (Kotlin) : application mobile Android pour les patients et le personnel soignant.\n• CareLink-WEB-interface (React) : tableau de bord web d'administration.\n• carelink_UI (Dart / Flutter) : bibliothèque d'interfaces réactives et accessibles.",
+    image:
+      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200&auto=format&fit=crop",
+    tags: ["Java / Jakarta EE", "Kotlin", "React", "Dart / Flutter", "API REST"],
+    githubUrl: "https://github.com/Cyberfox2005",
+    featured: true,
+    features: [
+      "CoreLink-Backend — API hospitalière Jakarta EE",
+      "CoreLink-App — Application mobile Android en Kotlin",
+      "CareLink-WEB-interface — Portail d'administration React",
+      "carelink_UI — Design system mobile Dart / Flutter",
+    ],
+  },
+  {
     id: "nadhif-app",
-    title: "Nadhif - Smart Waste Management & Recycling App",
+    title: "Nadhif — Smart Waste & Recycling",
+    subtitle: "Application civique mobile",
     category: "mobile",
-    description: "Smart municipal waste management and citizen recycling mobile ecosystem featuring real-time GPS truck tracking, instant photo issue reporting, schedules, and gamified Flexy reward points.",
-    longDescription: "Nadhif (تطبيق نظيف) is an intelligent, civic-oriented mobile platform engineered to modernize municipal solid waste logistics and empower citizen participation across Algerian municipalities (such as Biskra).\n\nBuilt with modern mobile architecture and real-time mapping, Nadhif bridges the gap between municipal sanitation services and residents. The application introduces transparent collection schedules, live vehicle GPS monitoring, frictionless incident reporting with photo and audio attachments, and a gamified loyalty points system that rewards eco-friendly recycling behaviors with mobile phone balance (Flexy).",
+    badge: "5 Écrans",
+    description:
+      "Écosystème mobile de gestion intelligente des déchets et de recyclage : suivi GPS des camions en temps réel, signalement photo/audio, calendrier et points de récompense Flexy.",
+    longDescription:
+      "Nadhif (تطبيق نظيف) est une plateforme mobile citoyenne conçue pour moderniser la logistique de collecte des déchets municipaux en Algérie.\n\nL'application associe suivi GPS des bennes en temps réel, signalement instantané des dépôts avec photo et note vocale, calendrier hebdomadaire de tri et système de points convertibles en crédit mobile (Flexy).",
     image: nadhifHome,
     screenshots: [
       {
         url: nadhifHome,
-        title: "Live GPS Tracking & Citizen Rewards",
+        title: "Suivi GPS en direct & Récompenses",
         titleAr: "الرئيسية: التتبع المباشر ومكافآت النقاط",
-        description: "Interactive real-time map displaying municipal collection trucks in Biskra, next pickup countdown window (19:00 - 21:00), and loyalty reward progress towards Flexy 500 DZD.",
-        descriptionAr: "خريطة تفاعلية لتتبع مسار شاحنات النظافة مباشرة في حي الزيتون ببسكرة، مع عداد موعد المرور القادم ونظام تحويل نقاط التدوير إلى رصيد تعبئة فليكسي."
+        description:
+          "Carte interactive des camions de collecte, créneau de passage (19:00 - 21:00) et progression vers 500 DZD Flexy.",
+        descriptionAr:
+          "خريطة تفاعلية لتتبع مسار شاحنات النظافة مباشرة مع عداد موعد المرور القادم ونظام تحويل النقاط إلى رصيد فليكسي.",
       },
       {
         url: nadhifAuth,
-        title: "Role-Based Authentication (Citizen & Driver)",
+        title: "Authentification Citoyen & Chauffeur",
         titleAr: "اختيار الحساب: مواطن أو سائق",
-        description: "Passwordless streamlined onboarding with dedicated interfaces for Citizens (reporting & schedules) and Municipal Drivers (daily route logistics & task validation).",
-        descriptionAr: "واجهة دخول مخصصة وسلسة تتيح الاختيار الفوري بين حساب المواطن (للإبلاغ ومتابعة المواعيد) وحساب السائق (لإدارة المسارات اليومية وتأكيد إنجاز المهام)."
+        description:
+          "Double parcours dédié aux citoyens (signalements & horaires) et aux chauffeurs (tournées & validation).",
+        descriptionAr: "واجهة دخول مخصصة وسلسة بين حساب المواطن وحساب السائق لإدارة المسارات اليومية.",
       },
       {
         url: nadhifReport1,
-        title: "Smart Waste Incident Reporting",
+        title: "Signalement intelligent géolocalisé",
         titleAr: "الإبلاغ عن النفايات وتحديد النوع",
-        description: "Intuitive reporting flow with direct camera capture, automated neighborhood GPS geocoding, and multi-category waste classification (Household, Demolition, Green, Plastic/Wood).",
-        descriptionAr: "نظام إبلاغ ذكي مع التقاط فوري للصور وتحديد الموقع التلقائي وتصنيف النفايات (منزلية، صلبة/هدم، خضراء/حدائق، بلاستيك وخشب)."
+        description:
+          "Capture photo, géolocalisation automatique et classification (ménagers, gravats, verts, plastique/bois).",
+        descriptionAr: "نظام إبلاغ ذكي مع التقاط الصور وتحديد الموقع وتصنيف النفايات.",
       },
       {
         url: nadhifReport2,
-        title: "Voice Notes & Instant Incident Dispatch",
+        title: "Notes vocales & Envoi instantané",
         titleAr: "إرسال البلاغ والملاحظات الصوتية",
-        description: "Detailed submission interface allowing citizens to record voice notes, attach notes, and dispatch actionable geo-tagged alerts directly to sanitation crews.",
-        descriptionAr: "واجهة إرسال البلاغ مع دعم إضافة تفاصيل وملاحظات صوتية سريعة بلمسة واحدة لفرق النظافة الميدانية."
+        description: "Ajout de notes vocales et envoi direct d'alertes géotaggées aux équipes de terrain.",
+        descriptionAr: "إضافة تفاصيل وملاحظات صوتية سريعة بلمسة واحدة لفرق النظافة.",
       },
       {
         url: nadhifSchedule,
-        title: "Collection Timetable & Sorting Guide",
-        titleAr: "الجدول الزمني ودليل الفرز والتوعية",
-        description: "Comprehensive weekly collection calendar with category indicators (Regular vs Recyclable days) paired with interactive visual waste sorting education (Bottles, Cardboard, Glass).",
-        descriptionAr: "جدول جمع النفايات الأسبوعي مع تمييز أيام الجمع العادي والقابل للتدوير، ودليل توعوي بصري لإرشادات فرز القوارير والكرتون والزجاج."
-      }
+        title: "Calendrier & Guide de tri",
+        titleAr: "الجدول الزمني ودليل الفرز",
+        description: "Planning hebdomadaire différenciant collecte classique et recyclable avec guide visuel de tri.",
+        descriptionAr: "جدول جمع أسبوعي مع دليل توعوي بصري لإرشادات فرز القوارير والكرتون والزجاج.",
+      },
     ],
-    tags: ["Flutter", "Dart", "Firebase", "Google Maps API", "Geolocation", "Android", "Clean Architecture", "UI/UX Design"],
+    tags: ["Flutter", "Dart", "Firebase", "Geolocation", "UI/UX"],
     liveUrl: "https://cyberfox2005.github.io/Abdelouaheb-Dev-frantend/",
     githubUrl: "https://github.com/Cyberfox2005/Abdelouaheb-Dev-frantend",
     featured: true,
-    stars: 5,
-    forks: 2,
     features: [
-      "Real-Time Municipal Collection Truck GPS Tracking",
-      "Citizen & Driver Dual-Role Architecture",
-      "Smart Geotagged Waste Issue Reporting with Camera & Audio",
-      "Gamified Recycling Loyalty Points & Flexy Mobile Top-up Rewards",
-      "Interactive Weekly Pickup Timetable & Environmental Sorting Guide"
-    ]
+      "Suivi GPS des camions en temps réel",
+      "Architecture double rôle Citoyen / Chauffeur",
+      "Signalement géolocalisé avec photo et audio",
+      "Récompenses de recyclage (Flexy)",
+      "Planning hebdomadaire et guide de tri",
+    ],
+  },
+  {
+    id: "clinicflow-cliniccore",
+    title: "ClinicFlow & ClinicCore",
+    subtitle: "Santé & gestion de clinique",
+    category: "fullstack",
+    description:
+      "Plateformes de gestion intelligente de cabinet médical et d'administration de cliniques combinant web TypeScript et application Kotlin.",
+    longDescription:
+      "ClinicFlow et ClinicCore automatisent les opérations quotidiennes des cabinets et cliniques : suivi des patients, planification des consultations, gestion des dossiers médicaux et pilotage administratif via une architecture web TypeScript et mobile Kotlin.",
+    image:
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop",
+    tags: ["TypeScript", "Kotlin", "React", "Systèmes", "API REST"],
+    githubUrl: "https://github.com/Cyberfox2005",
+    featured: true,
+    features: [
+      "Gestion intelligente des rendez-vous et files d'attente",
+      "Suivi centralisé des dossiers patients",
+      "Interface d'administration clinique en TypeScript",
+      "Client mobile dédié en Kotlin",
+    ],
+  },
+  {
+    id: "darak",
+    title: "DARAK",
+    subtitle: "Emploi & réservation de services",
+    category: "mobile",
+    description:
+      "Application mobile Kotlin dédiée à l'espace d'emploi et à la réservation de services de proximité.",
+    longDescription:
+      "DARAK met en relation prestataires et clients à travers une expérience Android fluide développée en Kotlin, permettant la publication d'offres, la recherche filtrée et la réservation directe de services.",
+    image:
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop",
+    tags: ["Kotlin", "Android", "Mobile UX", "Architecture Clean"],
+    githubUrl: "https://github.com/Cyberfox2005",
+    featured: true,
+    features: [
+      "Parcours de recherche et réservation de services",
+      "Espace dédié aux offres d'emploi et prestataires",
+      "UI Android native et fluide en Kotlin",
+    ],
+  },
+  {
+    id: "gym-afex",
+    title: "GYM-AFEX",
+    subtitle: "Gestion de salle de sport",
+    category: "mobile",
+    description:
+      "Application Kotlin de gestion des opérations, des membres et des abonnements d'une salle de sport.",
+    longDescription:
+      "GYM-AFEX simplifie l'administration des clubs sportifs : inscriptions, suivi des échéances d'abonnement, historique des paiements et gestion des accès quotidiens.",
+    image:
+      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop",
+    tags: ["Kotlin", "Android", "Gestion", "Base de données"],
+    githubUrl: "https://github.com/Cyberfox2005",
+    featured: true,
+    features: [
+      "Suivi complet des abonnements et renouvellements",
+      "Fiche membre et gestion des opérations quotidiennes",
+      "Interface pensée pour une utilisation rapide en accueil",
+    ],
+  },
+  {
+    id: "zira3i-ai",
+    title: "Zira3i-AI",
+    subtitle: "Hackathon GOMYCODE & NVIDIA",
+    category: "ai",
+    badge: "Certifié",
+    description:
+      "Projet agricole assisté par intelligence artificielle réalisé en hackathon — certificat de participation GOMYCODE & NVIDIA (sept. 2026).",
+    longDescription:
+      "Zira3i-AI est un prototype d'agriculture intelligente conçu lors d'un hackathon organisé par GOMYCODE & NVIDIA en septembre 2026. Le projet explore l'usage de l'IA pour accompagner les agriculteurs dans la prise de décision et le suivi des cultures.",
+    image:
+      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1200&auto=format&fit=crop",
+    tags: ["IA", "AgriTech", "Hackathon", "GOMYCODE & NVIDIA"],
+    githubUrl: "https://github.com/Cyberfox2005",
+    featured: true,
+    features: [
+      "Projet primé par un certificat GOMYCODE & NVIDIA (sept. 2026)",
+      "Approche data & IA appliquée au secteur agricole",
+      "Conception rapide et démonstration en équipe",
+    ],
   },
   {
     id: "online-learning-platform",
-    title: "Online Learning & E-Course Platform",
+    title: "Plateforme E-learning",
+    subtitle: "Portails éducatifs & API backend",
     category: "fullstack",
-    description: "Modern full-stack online learning and educational platform featuring interactive course catalogs, video lesson progression, enrollment management, and a Laravel backend.",
-    longDescription: "A full-featured e-learning web application engineered with React, Tailwind CSS, and a robust PHP Laravel REST API backend.\n\nDesigned to deliver a smooth educational experience for students and instructors, the platform incorporates dynamic course exploration, detailed curriculum roadmaps, interactive quizzes, video streaming player integration, student enrollment tracking, and secure role-based access control.",
-    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1200&auto=format&fit=crop",
-    tags: ["React", "Tailwind CSS", "PHP", "Laravel", "REST API", "MySQL", "Vite"],
+    description:
+      "Portails web d'apprentissage en ligne conçus avec React, Tailwind CSS, PHP Laravel et Python : catalogues de cours, progression et API backend.",
+    longDescription:
+      "Une plateforme e-learning full-stack associant un frontend réactif React + Tailwind CSS et des API backend PHP Laravel / Python pour la gestion des cours, des inscriptions, de la progression des étudiants et des espaces formateurs.",
+    image:
+      "https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1200&auto=format&fit=crop",
+    tags: ["React", "Tailwind CSS", "PHP Laravel", "Python", "MySQL"],
     liveUrl: "https://cyberfox2005.github.io/Oniline-learning-platform-/",
     githubUrl: "https://github.com/Cyberfox2005/Oniline-learning-platform-",
     featured: true,
-    stars: 2,
-    forks: 0,
     features: [
-      "Dynamic Course Catalogs & Advanced Category Search",
-      "Student Enrollment & Lesson Progress Tracking",
-      "Instructor Content Management & Curriculum Builder",
-      "RESTful API Backend Built with PHP Laravel",
-      "Responsive, Mobile-Optimized Modern Tailwind CSS UI"
-    ]
+      "Catalogue dynamique de cours et recherche par catégorie",
+      "Suivi des inscriptions et de la progression",
+      "API REST sécurisée sous Laravel & Python",
+      "Interface responsive optimisée mobile",
+    ],
   },
   {
-    id: "ticket-manager",
-    title: "Java Enterprise Ticket & Support Manager",
+    id: "study-flow-nofyati",
+    title: "Study-Flow & Nofyati",
+    subtitle: "Productivité étudiante Kotlin",
+    category: "mobile",
+    description:
+      "Suite de productivité étudiante (Pomodoro, notes, tâches, planning hebdomadaire) et application mobile multiplateforme développées en Kotlin.",
+    longDescription:
+      "Study-Flow et Nofyati accompagnent les étudiants dans leur organisation quotidienne : minuteur Pomodoro intégré, prise de notes structurée, gestionnaire de tâches et planning hebdomadaire synchronisé.",
+    image:
+      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop",
+    tags: ["Kotlin", "Android", "Productivité", "Multiplateforme"],
+    githubUrl: "https://github.com/Cyberfox2005",
+    featured: true,
+    features: [
+      "Minuteur Pomodoro et suivi du temps d'étude",
+      "Gestionnaire de notes et tâches prioritaires",
+      "Planning hebdomadaire clair et intuitif",
+    ],
+  },
+  {
+    id: "commerce-operations-suite",
+    title: "Commerce & Opérations",
+    subtitle: "Suite de gestion métier",
     category: "system",
-    description: "Robust enterprise issue tracking and customer support ticketing system with priority triage queues, status workflows, team assignments, and resolution analytics.",
-    longDescription: "An enterprise-grade ticket management and issue tracking system engineered in Java.\n\nBuilt with clean object-oriented architecture and reliable data persistence, the platform streamlines customer service operations, bug triage pipelines, team queue dispatching, SLA tracking, and resolution lifecycle monitoring.",
-    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200&auto=format&fit=crop",
-    tags: ["Java", "OOP", "MySQL / JDBC", "Software Architecture", "Ticket Queue", "Enterprise"],
+    description:
+      "Stock-manager (C++, Kotlin), SupermarketMS (C#), ticket-manager (Java), Food-platform (JS), Hotel-manager (JS) et sun-store (TypeScript).",
+    longDescription:
+      "Ensemble d'applications métier couvrant le commerce, la logistique et l'hôtellerie :\n\n• Stock-manager (C++, Kotlin) : gestion d'inventaire et de stock.\n• SupermarketMS (C#) : logiciel de gestion de supermarché.\n• ticket-manager (Java) : suivi de tickets et files de support.\n• Food-platform (JavaScript) : plateforme de commande de repas.\n• Hotel-manager (JavaScript) : réservations et gestion hôtelière.\n• sun-store (TypeScript) : boutique e-commerce moderne.",
+    image:
+      "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=1200&auto=format&fit=crop",
+    tags: ["C++", "C#", "Java", "Kotlin", "JavaScript", "TypeScript"],
     githubUrl: "https://github.com/Cyberfox2005/ticket-manager",
     featured: true,
-    stars: 1,
-    forks: 0,
     features: [
-      "Ticket Queue & Priority Triage Workflows",
-      "Automated Incident Status Lifecycle Tracking",
-      "Support Agent Assignment & Resolution Notes",
-      "Robust Java Core OOP Architecture & Data Validation",
-      "SLA Response Times & Performance Metrics"
-    ]
+      "Stock-manager (C++ / Kotlin) & SupermarketMS (C#)",
+      "ticket-manager (Java OOP) avec files de priorité",
+      "Food-platform & Hotel-manager (JavaScript)",
+      "sun-store (TypeScript) — expérience e-commerce",
+    ],
   },
   {
-    id: "hotel-manager",
-    title: "Hotel & Reservation Management Suite",
-    category: "fullstack",
-    description: "Comprehensive hospitality and lodging management system covering room booking pipelines, guest check-in/out, availability calendars, and billing.",
-    longDescription: "A full hospitality management platform created to simplify accommodation workflows and reservation lifecycles.\n\nThe system provides interactive room availability schedules, instant room booking and guest registration, check-in and checkout processing, invoice generation, room maintenance status, and administrative revenue reporting.",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop",
-    tags: ["React", "JavaScript", "Tailwind CSS", "Node.js", "Express", "REST API"],
-    githubUrl: "https://github.com/Cyberfox2005/Hotel-manager",
-    featured: true,
-    stars: 1,
-    forks: 0,
-    features: [
-      "Real-Time Room Availability Calendar",
-      "Guest Booking & Reservation Flow",
-      "Check-in / Check-out Front Desk Dashboard",
-      "Invoice & Billing Management",
-      "Housekeeping & Room Status Tracking"
-    ]
-  },
-  {
-    id: "food-platform",
-    title: "FoodExpress Restaurant & Delivery Platform",
+    id: "portfolio-utilities",
+    title: "Portfolio & Utilitaires",
+    subtitle: "Outils web, mobile & Java",
     category: "frontend",
-    description: "Interactive online food ordering ecosystem featuring dynamic digital menus, real-time cart calculation, order customization, and checkout flow.",
-    longDescription: "A responsive food ordering and delivery web application built with modern JavaScript and React.\n\nIt features categorized cuisine menus, interactive dish modifiers, real-time cart persistence with custom hooks, delivery address selection, order status simulation, and a merchant admin view for menu item management.",
-    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop",
-    tags: ["React", "JavaScript", "Tailwind CSS", "State Management", "UI/UX Design", "Vite"],
-    githubUrl: "https://github.com/Cyberfox2005/Food-platform",
-    featured: true,
-    stars: 1,
-    forks: 0,
-    features: [
-      "Dynamic Restaurant Menus & Filtering",
-      "Interactive Cart & Order Summary Calculation",
-      "Meal Customization & Dietary Tags",
-      "Instant Search & Category Explorer",
-      "Responsive Mobile-First UI"
-    ]
-  },
-  {
-    id: "abdelouaheb-dev-frontend",
-    title: "Cyberfox Modern Developer Portfolio",
-    category: "frontend",
-    description: "High-performance developer showcase built with React 18, TypeScript, Tailwind CSS, Framer Motion 12, dynamic multi-theming, and interactive terminal.",
-    longDescription: "Personal developer portfolio and interactive project showcase engineered with React 18, TypeScript, Tailwind CSS, and Framer Motion.\n\nHighlights include 3 theme engines (Cyber Neon, Emerald Minimalist, Sunset Gradient), interactive command-line terminal, localized Arabic & French language support, project mission logs, and interactive screenshot lightbox previews.",
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200&auto=format&fit=crop",
-    tags: ["React 18", "TypeScript", "Tailwind CSS", "Framer Motion", "Lucide Icons", "Vite"],
+    description:
+      "Abdelouhab-Dev-Frontend (React, Tailwind, TS), Collaboration-team (CSS), SNTF-App, AdhanApp, TechQuiz (Kotlin), ikhtibar-al-t9niya-app et scannerAPP (Java).",
+    longDescription:
+      "Collection de projets web, utilitaires mobiles et collaborations techniques :\n\n• Abdelouhab-Dev-Frontend : ce portfolio interactif en React, Tailwind CSS et TypeScript.\n• Collaboration-team : coordination d'équipe front-end (CSS).\n• SNTF-App & AdhanApp : utilitaires pratiques du quotidien.\n• TechQuiz mini-project-kotlin-s3 & ikhtibar-al-t9niya-app : applications de quiz techniques.\n• scannerAPP (Java) : utilitaire de scan et traitement.",
+    image:
+      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200&auto=format&fit=crop",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Kotlin", "Java"],
     liveUrl: "https://cyberfox2005.github.io/Abdelouaheb-Dev-frantend/",
     githubUrl: "https://github.com/Cyberfox2005/Abdelouaheb-Dev-frantend",
     featured: true,
-    stars: 3,
-    forks: 1,
     features: [
-      "Tri-Theme Dynamic Visual Engine",
-      "Interactive Developer CLI Terminal",
-      "Trilingual Localization (EN, AR, FR)",
-      "Interactive Project Showcases & Fullscreen Lightbox",
-      "Responsive Modern Cyberpunk UI"
-    ]
-  }
+      "Portfolio trilingue FR / EN / AR avec support RTL",
+      "Direction front-end sur Collaboration-team (CSS)",
+      "Applications utilitaires : SNTF-App, AdhanApp, scannerAPP",
+      "Quiz mobiles : TechQuiz & ikhtibar-al-t9niya-app",
+    ],
+  },
 ];
