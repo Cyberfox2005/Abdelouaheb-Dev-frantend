@@ -1,32 +1,144 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
 import { useLanguage } from "./LanguageProvider";
 
+const OWNER_EMAIL = "ben689533@gmail.com";
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+
+const isEmailJsConfigured = Boolean(
+  EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY
+);
+
 export function Contact() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const buildMailtoHref = (name: string, email: string, message: string) => {
+    const subject = encodeURIComponent(`Portfolio Contact — ${name}`);
+    const body = encodeURIComponent(`Nom: ${name}\nEmail: ${email}\n\n${message}`);
+    return `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !message) {
+      toast.error(
+        language === "ar"
+          ? "يرجى ملء جميع الحقول."
+          : language === "en"
+            ? "Please fill in all fields."
+            : "Veuillez remplir tous les champs."
+      );
+      return;
+    }
+
+    const mailtoHref = buildMailtoHref(name, email, message);
+
+    if (!isEmailJsConfigured) {
+      const link = document.createElement("a");
+      link.href = mailtoHref;
+      link.click();
+
+      toast.success(
+        language === "ar"
+          ? "تم فتح تطبيق البريد الإلكتروني"
+          : language === "en"
+            ? "Email app opened"
+            : "Application mail ouverte",
+        {
+          description:
+            language === "ar"
+              ? `أرسل الرسالة مباشرة إلى ${OWNER_EMAIL}.`
+              : language === "en"
+                ? `Your message is pre-filled for ${OWNER_EMAIL}.`
+                : `Votre message est pré-rempli pour ${OWNER_EMAIL}.`,
+        }
+      );
+      return;
+    }
+
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      toast.success("Message envoyé", {
-        description: "Merci ! Abdelouaheb Benachi vous répondra très prochainement.",
-      });
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID!,
+        EMAILJS_TEMPLATE_ID!,
+        {
+          from_name: name,
+          from_email: email,
+          reply_to: email,
+          name,
+          email,
+          to_name: "Abdelouaheb Benachi",
+          to_email: OWNER_EMAIL,
+          title: `Portfolio Contact — ${name}`,
+          message,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY! }
+      );
+
+      toast.success(
+        language === "ar"
+          ? "تم إرسال الرسالة بنجاح"
+          : language === "en"
+            ? "Message sent successfully"
+            : "Message envoyé avec succès",
+        {
+          description:
+            language === "ar"
+              ? "شكراً! سأرد عليك في أقرب وقت."
+              : language === "en"
+                ? "Thank you! Abdelouaheb will reply shortly."
+                : "Merci ! Abdelouaheb Benachi vous répondra très prochainement.",
+        }
+      );
       setFormData({ name: "", email: "", message: "" });
-    }, 900);
+    } catch {
+      toast.error(
+        language === "ar"
+          ? "تعذر إرسال الرسالة"
+          : language === "en"
+            ? "Failed to send message"
+            : "Échec de l'envoi du message",
+        {
+          description:
+            language === "ar"
+              ? "يمكنك الإرسال مباشرة عبر تطبيق البريد الإلكتروني."
+              : language === "en"
+                ? `You can send it directly to ${OWNER_EMAIL}.`
+                : `Vous pouvez envoyer directement à ${OWNER_EMAIL}.`,
+          action: {
+            label: language === "ar" ? "فتح البريد" : language === "en" ? "Open Mail" : "Ouvrir Mail",
+            onClick: () => {
+              const link = document.createElement("a");
+              link.href = mailtoHref;
+              link.click();
+            },
+          },
+        }
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactItems = [
     {
       icon: Mail,
       label: t("emailLabel"),
-      value: "ben689533@gmail.com",
-      href: "mailto:ben689533@gmail.com",
+      value: OWNER_EMAIL,
+      href: `mailto:${OWNER_EMAIL}`,
     },
     {
       icon: Phone,
@@ -55,9 +167,10 @@ export function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left: Info */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 text-left rtl:text-right"
           >
             <div className="flex items-center gap-3 mb-4">
@@ -112,7 +225,7 @@ export function Contact() {
                   href: "https://www.linkedin.com/in/abdelouhab-benachi-4628632b0/",
                   label: "LinkedIn",
                 },
-                { icon: Mail, href: "mailto:ben689533@gmail.com", label: "Email" },
+                { icon: Mail, href: `mailto:${OWNER_EMAIL}`, label: "Email" },
               ].map((social) => (
                 <a
                   key={social.label}
@@ -130,10 +243,10 @@ export function Contact() {
 
           {/* Right: Contact Form */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            initial={{ opacity: 0, y: 26, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
             <form
@@ -146,6 +259,7 @@ export function Contact() {
                 </label>
                 <input
                   type="text"
+                  name="from_name"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -160,6 +274,7 @@ export function Contact() {
                 </label>
                 <input
                   type="email"
+                  name="from_email"
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -173,6 +288,7 @@ export function Contact() {
                   {t("yourMessage")}
                 </label>
                 <textarea
+                  name="message"
                   required
                   rows={5}
                   value={formData.message}
